@@ -1,233 +1,42 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>مدرب الماكينة</title>
-<meta name="description" content="QR على كل ماكينة بالجيم: امسح الكود وشوف كيف تلعب عليها صح، وشو أكثر غلط بيعملوه الناس.">
-<meta name="theme-color" content="#ffc91f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23ffc91f'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23141414'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>مدرب الماكينة</title><meta name="description" content="امسح الكود اللي عالماكينة وشوف التمرين الصح وأكثر غلط بيصير."><meta name="theme-color" content="#0e1013"><link rel="icon" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Rubik:wght@600;700;800&display=swap"><link rel="stylesheet" href="assets/core.css">
 <style>
-:root{color-scheme:light;--y:#ffc91f;--ink:#141414;--bad:#d4231a;--good:#0c7a43;--mute:#5d5d5d;--line:#e4e4e4;--c:var(--y)}
-*{box-sizing:border-box;min-width:0;margin:0}
-body{background:#fff;color:var(--ink);font:400 16px/1.75 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-weight:900;line-height:1.3;text-wrap:balance}
-button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
-a{color:inherit}:focus-visible{outline:3px solid #1f6fe5;outline-offset:2px}
-.wrap{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
-.top{background:var(--ink);color:#fff}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
-.logo{display:flex;gap:12px;align-items:center;font-weight:900;font-size:19px;text-decoration:none}
-.logo i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#141414 0 18%,var(--y) 19% 60%,#fff 61% 66%,var(--y) 67%)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
-.btn.k{background:var(--ink);color:#fff}
-
-/* الرئيسية */
-.hero{background:var(--y);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:center}
-.hero h1{font-size:clamp(36px,4.700vw,60px);line-height:1.4}.hero h1 span{display:block;white-space:nowrap}
-.hero p{font-size:clamp(16px,1.6vw,19px);margin:16px 0 24px;max-width:34ch}
-.hero .copy{padding-block:40px}
-.hero svg{display:block;width:100%;height:auto}
-.list{padding-block:44px 60px}
-.list h2{font-size:clamp(26px,3vw,36px);margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{display:block;border-radius:18px;overflow:hidden;text-decoration:none;background:var(--ink);color:#fff;transition:transform .2s}
-.card:hover{transform:translateY(-5px)}
-.card svg{display:block;width:100%;height:auto;background:var(--c)}
-.card div{padding:14px 18px 18px}
-.card h3{font-size:20px}.card span{color:#c9c9c9;font-size:14px}
-
-/* صفحة الماكينة */
-.mach{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);min-height:calc(100dvh - 66px)}
-.stage{background:var(--c);display:flex;flex-direction:column;position:relative;transition:background .3s}
-.stage .hd{padding:22px max(20px,3vw) 0;display:flex;justify-content:space-between;align-items:start;gap:12px}
-.stage h1{font-size:clamp(28px,3.6vw,46px)}
-.stage .en{font-weight:500;font-size:15px;opacity:.8;direction:ltr;display:block;text-align:right}
-.badge{flex:none;border-radius:10px;padding:6px 18px;font-weight:900;font-size:20px;color:#fff;background:var(--good);border:3px solid #fff}
-.bad .badge{background:var(--bad)}
-.stage svg.fig{flex:1;width:100%;min-height:0;display:block}
-.vid{flex:1;margin:18px max(16px,3vw);border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
-.vid iframe{width:100%;height:100%;border:0;display:block}
-.ctl{background:var(--ink);color:#fff;padding:12px max(16px,3vw);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
-.ctl button{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center}
-.ctl .sp{width:auto;border-radius:10px;padding:0 12px;background:#333;color:#fff;font-weight:700;font-size:14px}
-.cap{font-weight:700;font-size:17px;min-height:30px}
-.track{height:6px;border-radius:9px;background:#444;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--c)}
-.info{padding:24px max(20px,3vw) 40px;display:grid;gap:26px;align-content:start}
-.seg{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:6px;background:#efefef;padding:6px;border-radius:14px}
-.seg button{min-height:52px;border-radius:10px;font-weight:700}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.seg [data-w="1"][aria-pressed=true]{background:var(--bad)}.seg [data-w="0"][aria-pressed=true]{background:var(--good)}
-.info h2{font-size:21px;margin-bottom:8px}
-.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:12px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
-.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-weight:900;line-height:1}
-.err{background:#ffe9e6;border-radius:16px;padding:18px}
-.err h2{color:var(--bad)}.err b{display:block;font-size:18px;line-height:1.5;margin-bottom:4px}
-.mus{display:flex;flex-wrap:wrap;gap:8px}.mus span{padding:5px 14px;border-radius:8px;background:#efefef;font-weight:700;font-size:15px}
-.sets{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.sets button{width:62px;height:62px;border-radius:50%;border:4px solid var(--ink);font-weight:900;font-size:20px}
-.sets button.on{background:var(--ink);color:var(--c)}
-.rest{font-weight:900;font-size:30px;font-variant-numeric:tabular-nums;margin-inline-start:auto}
-.hint{color:var(--mute);font-size:14px;margin-top:8px}
-
-/* أكواد الطباعة */
-.codes{padding-block:34px 60px}
-.codes h1{font-size:clamp(28px,4vw,42px)}
-.codes .in{max-width:62ch;margin:6px 0 20px;color:var(--mute)}
-.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
-.tag{display:grid;gap:12px;justify-items:center;text-align:center}
-.plate{width:100%;max-width:310px;aspect-ratio:1;border-radius:50%;background:var(--ink);padding:4%;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-.plate>div{height:100%;border-radius:50%;background:var(--c);display:grid;align-content:center;justify-items:center;gap:3%;border:3px solid #fff}
-.plate .q{width:54%;background:#fff;border-radius:10px;padding:4%}.plate .q svg{display:block;width:100%;height:auto}
-.plate b{font-weight:900;font-size:17px;line-height:1.2}.plate small{font-weight:700;font-size:13px;line-height:1.3}
-.tag label{width:100%;max-width:310px;font-size:14px;font-weight:700;display:grid;gap:4px;text-align:start}
-.tag input{width:100%;min-height:46px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;direction:ltr}
-footer{background:var(--ink);color:#c9c9c9;padding-block:26px;font-size:14px}
-@media(max-width:900px){
- .mach{grid-template-columns:minmax(0,1fr)}
- .grid,.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.hero .copy{padding-block:28px 0}
-}
-@media(max-width:560px){
- .grid{gap:12px}.card h3{font-size:16px}.card div{padding:10px 12px 14px}
- .sheet{grid-template-columns:minmax(0,1fr)}.top .btn{padding:0 14px;font-size:14px}.logo{font-size:16px}
- .stage .hd{padding-top:16px}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.top,footer,.codes .in,.codes h1,.codes .btn,.tag label{display:none!important}.sheet{grid-template-columns:repeat(2,1fr);margin:0}.tag{break-inside:avoid}}
-</style>
-</head>
-<body>
-<div class="top"><div class="wrap"><a class="logo" href="./"><i></i>مدرب الماكينة</a><a class="btn" href="?codes" id="toCodes">أكواد الماكينات</a></div></div>
-<div id="app"></div>
-<footer id="ft"><div class="wrap">موقع تجريبي. الشرح للحركة الأساسية، وإذا عندك إصابة أو وجع اسأل مدرب أو دكتور قبل ما تلعب.</div></footer>
-<script src="qr.js"></script>
+:root{--bg:#0e1013;--ink:#f3f4f5;--mute:#a4abb4;--line:#262a30;--pan:#181b20;--brand-ink:var(--brand-lite)}
+body{background:var(--bg)}h1,h2,h3,.d{font-family:Rubik,var(--ui)}.wrap{width:min(100% - 36px,1160px);margin:auto}
+.hd{display:flex;align-items:center;gap:12px;height:72px}.hd b.nm{font-family:Rubik;font-weight:700;font-size:18px}.hd .logo.im{background:none;box-shadow:none;padding:0}.hd a{display:flex;align-items:center;gap:12px;text-decoration:none}.hd .bk{margin-inline-start:auto;color:var(--mute);font-weight:500;min-height:44px;gap:6px}
+.ho{padding:26px 0 20px}.ho h1{font-size:clamp(32px,6vw,54px);font-weight:800;line-height:1.15}.ho p{color:var(--mute);font-size:18px;margin-top:8px;max-width:36ch}
+.fl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 0 18px}.fl .chip{background:var(--pan);box-shadow:none}.fl .chip[aria-pressed=true]{background:var(--brand);color:var(--on)}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,148px),1fr));gap:14px;padding-bottom:70px}.gr a{position:relative;display:block;aspect-ratio:3/4;border-radius:20px;overflow:hidden;text-decoration:none;background:var(--pan) center/cover;color:#fff}.gr a:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 38%,rgb(8 9 11/.92))}.gr div{position:absolute;z-index:1;inset:auto 14px 13px}.gr h3{font-size:18px;font-weight:700;line-height:1.3}.gr small{color:#cfd3d8;font-size:14px}.no{position:absolute;z-index:1;top:12px;inset-inline-start:12px;background:var(--brand);color:var(--on);font:700 15px Rubik;min-width:32px;height:32px;border-radius:10px;display:grid;place-items:center;padding:0 8px}
+@media(min-width:700px){.gr{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}}
+.mc{display:grid;gap:0 44px;padding-bottom:90px}.vd{position:relative;aspect-ratio:4/5;background:#000 center/cover;overflow:hidden;margin:0 -18px}.vd video,.vd iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}.vd:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgb(14 16 19/.25),#0000 22%,#0000 60%,var(--bg) 99%)}.vd.y:after{display:none}.ct{position:absolute;z-index:2;inset:auto 18px 26px;display:flex;gap:10px;justify-content:flex-end}.ct button{min-width:48px;height:48px;border-radius:14px;background:rgb(14 16 19/.62);backdrop-filter:blur(10px);display:grid;place-items:center;font-weight:600;padding:0 14px;color:#fff}.ct [aria-pressed=true]{background:var(--brand);color:var(--on)}
+.tt{position:relative;z-index:2;margin-top:-8px}.tt .en{color:var(--brand-lite);font:600 15px Rubik}.tt h1{font-size:clamp(32px,8vw,46px);font-weight:800;line-height:1.15;margin:2px 0 12px}.ms{display:flex;gap:8px;flex-wrap:wrap}.ms span{background:var(--pan);border-radius:9px;padding:5px 12px;font-weight:500;font-size:15px}
+.bad-c{background:#fff;color:#16181c;border-radius:22px;padding:22px;margin-top:24px}.bad-c .k{display:flex;gap:8px;align-items:center;color:#bf2418;font-weight:700;font-size:15px}.bad-c h2{font-size:23px;font-weight:700;line-height:1.35;margin:8px 0 6px}.bad-c p{color:#565e68}.bad-c .fx{display:flex;gap:11px;margin-top:16px;padding-top:16px;border-top:1px solid #e6e8eb;color:#16181c;font-weight:500}.bad-c .fx .ic{color:#0f8a5f;margin-top:3px}
+.sc{margin-top:34px}.sc>h2{font-size:21px;font-weight:700;margin-bottom:14px}.sp{display:grid;gap:0;counter-reset:s;list-style:none;padding:0}.sp li{counter-increment:s;display:grid;grid-template-columns:38px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:17px;align-items:center}.sp li:before{content:counter(s);font:700 17px Rubik;color:var(--brand-lite);width:38px;height:38px;border-radius:12px;background:var(--pan);display:grid;place-items:center}
+.tr{background:var(--pan);border-radius:22px;padding:20px}.tr .s3{display:flex;justify-content:space-between;text-align:center;margin-bottom:18px}.tr .s3 div{flex:1}.tr .s3 b{font:700 28px Rubik;display:block;line-height:1.2}.tr .s3 span{color:var(--mute);font-size:14.5px}.dots{display:flex;gap:8px;margin-bottom:14px}.dots i{flex:1;height:7px;border-radius:9px;background:#30353c}.dots i.on{background:var(--brand)}.tr .btn.rs{background:#30353c;color:#fff}
+@media(min-width:900px){.mc{grid-template-columns:minmax(0,520px) minmax(0,1fr);align-items:start}.vd{margin:0;border-radius:28px;position:sticky;top:20px;max-height:calc(100dvh - 40px)}.tt{margin-top:18px}.vd:after{background:linear-gradient(#0000 70%,rgb(14 16 19/.6))}}
+</style></head><body><div id="root"><div class="boot" role="status" aria-label="بيفتح"><i></i></div></div>
+<script src="assets/core.js"></script><script src="data.js"></script>
 <script>
-{
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),L=(a,b,t)=>a+(b-a)*t,D=Math.PI/180;
-/* كل ماكينة: وضعية الجسم حسب t (0 بداية الحركة، 1 نهايتها) و w (1 = الحركة الغلط) */
-const pad=(x1,y1,x2,y2,w=22,c='#d4231a')=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#141414" stroke-width="${w+7}" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-const bar=(p,w=14,c='#262626')=>`<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/><path d="${p}" fill="none" stroke="#ffffff38" stroke-width="${w/4}" stroke-linejoin="round" stroke-linecap="round" transform="translate(-2 -2)"/>`;
-const wire=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#141414" stroke-width="3.500"/>`;
-const pul=(x,y,r=13)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#141414"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="#d8d8d8"/><circle cx="${x}" cy="${y}" r="3" fill="#141414"/>`;
-const stack=(x,t,top=60)=>{let s=`<rect x="${x-8}" y="${top}" width="86" height="${392-top}" rx="8" fill="#262626"/><rect x="${x}" y="${top+8}" width="70" height="${384-top}" rx="4" fill="#494949"/><path d="M${x+22} ${top+8}V392M${x+48} ${top+8}V392" stroke="#c4c4c4" stroke-width="4"/>`;
- const up=t*92;s+=`<path d="M${x+35} ${top}V${252-up}" stroke="#141414" stroke-width="3.500"/>`;
- for(let i=0;i<9;i++){const y=i<4?252+i*15-up:252+i*15;s+=`<rect x="${x+3}" y="${y}" width="64" height="13" rx="2" fill="${i<4?'#fff':'#a9a9a9'}"/><rect x="${x+30}" y="${y+4}" width="10" height="5" fill="#141414"/>`}
- return s+`<rect x="${x-3}" y="${252+3*15-up+3}" width="16" height="7" rx="3" fill="#d4231a"/>`};
-const M=[
- {id:'lat',n:'سحب علوي للظهر',en:'Lat pulldown',c:'#ffc91f',mus:['الظهر','الباي'],hot:'back',reps:12,
-  cap:['اسحب البار لأعلى صدرك','وقّف ثانية وضم لوحين ظهرك','رجّعه شوي شوي'],bcap:'شايف كيف ظهره بيرجع لورا؟',
-  steps:['ثبّت المخدة فوق فخادك منيح، ورجليك عالأرض.','امسك البار أوسع من كتافك بشوي وارفع صدرك.','اسحب لأعلى الصدر، وفكّر إنك بتنزّل كوعك مش إيدك.'],
-  err:['بيرمي جسمه لورا عشان ينزل البار','هيك وزن جسمك بيشتغل بدل ظهرك، والضغط بيروح على أسفل الظهر. خفّف الوزن وخلّي جسمك ثابت.'],at:'back',
-  p:(t,w)=>({hip:[250,268],ta:w?L(-4,-44,t):-12,hand:w?[L(312,268,t),L(62,176,t)]:[L(306,288,t),L(60,172,t)],foot:[340,378],
-   back:bar('M250 392V300M190 392h330M452 392V26H300')+stack(420,t,40)+pul(306,30)+wire(306,30,452,30)+pul(454,30)+pad(222,304,288,304),
-   front:h=>wire(306,42,h[0],h[1]-4)+bar(`M${h[0]-26} ${h[1]+10}L${h[0]-12} ${h[1]}H${h[0]+12}L${h[0]+26} ${h[1]+10}`,9)+pul(322,238,15)+bar('M322 238H396V392',10)})},
- {id:'legpress',n:'ضغط الرجلين',en:'Leg press',c:'#3d8bff',mus:['الفخد الأمامي','المؤخرة'],hot:'thigh',reps:12,
-  cap:['ادفع من كعب رجلك','وقّف قبل ما تفرد ركبتك للآخر','انزل ببطء لزاوية 90'],bcap:'ركبته انقفلت، وهون الخطر',
-  steps:['ظهرك وراسك لازقين بالمسند طول الوقت.','رجليك بعرض كتافك بنص المنصة.','ادفع من الكعب، وخلي ركبك باتجاه أصابع رجليك.'],
-  err:['بيفرد ركبته للآخر وبيقفلها','لما تقفل الركبة، الوزن كله بينزل عليها بدل العضلة. خلّيها دايماً مثنية ثنية خفيفة.'],at:'knee',
-  p:(t,w)=>{const d=L(112,w?183:168,t),a=-16*D,hip=[216,300],f=[hip[0]+d*Math.cos(a),hip[1]+d*Math.sin(a)];return{hip,ta:-34,hand:[232,286],foot:f,shoe:-104,
-   back:bar('M130 392H540M216 392V340M150 392L112 170')+stack(452,t,90)+bar(`M300 372H440`,10)+pad(186,334,256,334)+pad(198,304,126,196),
-   front:()=>bar(`M${f[0]+16} ${f[1]+4}L${f[0]+30} 366`,12)+`<path d="M${f[0]+34} ${f[1]+42}L${f[0]+8} ${f[1]-60}" stroke="#141414" stroke-width="16" stroke-linecap="round"/><path d="M${f[0]+32} ${f[1]+38}L${f[0]+8} ${f[1]-56}" stroke="#d8d8d8" stroke-width="6" stroke-linecap="round"/>`+pul(f[0]+30,370,9)}}},
- {id:'chest',n:'ضغط الصدر',en:'Chest press',c:'#ff5a47',mus:['الصدر','التراي','الكتف الأمامي'],hot:'arm',reps:12,
-  cap:['ادفع لقدّام وطلّع نفسك','لا تقفل كوعك','رجّع لحد ما تحس صدرك انشد'],bcap:'ظهره وكتافه طلعوا عن المسند',
-  steps:['عدّل الكرسي لحد ما تصير المسكة بمستوى نص صدرك.','ظهرك وكتافك لازقين بالمسند، وصدرك مرفوع.','ادفع لقدّام وكوعك نازل شوي عن كتفك.'],
-  err:['بيترك المسند وبيدفع بكتافه','الحمل بينتقل من الصدر لمفصل الكتف، وهاد أكثر مكان بينصاب. خلّي كتافك ورا، وإذا ما قدرت خفّف.'],at:'shoulder',
-  p:(t,w)=>({hip:[228,280],ta:w?L(-2,22,t):-6,hand:w?[L(262,366,t),L(192,180,t)]:[L(258,326,t),L(192,180,t)],foot:[318,378],
-   back:bar('M150 392H540M226 392V320M176 392V90H330')+stack(440,t,70)+wire(330,90,475,72)+pad(200,316,264,316)+pad(188,286,176,150),
-   front:h=>bar(`M322 90L${h[0]+4} ${h[1]-40}V${h[1]+4}`,11)+pul(322,90,12)+bar(`M${h[0]+2} ${h[1]-16}v30`,13,'#d4231a')})},
- {id:'legext',n:'فرد الرجلين',en:'Leg extension',c:'#35b56c',mus:['الفخد الأمامي'],hot:'thigh',reps:15,
-  cap:['ارفع بهدوء لحد ما تنفرد رجلك','شد فخدك ثانية','نزّل على مهلك، 3 ثواني'],bcap:'بيرمي الوزن رمي، وبيقوم عن الكرسي',fast:1,
-  steps:['ركبتك على خط محور الماكينة بالضبط.','المخدة فوق القدم بشوي، مش على نص الساق.','امسك المقابض وخلي ظهرك لازق.'],
-  err:['بيرمي الوزن بسرعة وبيقوم عن الكرسي','الرمية بتحط شدّة مفاجئة على الركبة، والعضلة ما بتشتغل. إذا ما بتقدر ترفع بهدوء، نزّل الوزن.'],at:'hip',
-  p:(t,w)=>{const hip=[208,w?L(262,240,t):262],k=[299,264],a=L(98,w?-12:6,t)*D,f=[k[0]+90*Math.cos(a),k[1]+90*Math.sin(a)];return{hip,ta:-14,hand:[218,w?250:256],foot:f,shoe:a/D-84,
-   back:bar('M130 392H540M220 392V306M160 392L148 150')+stack(450,t,90)+pad(186,304,276,304)+pad(166,272,140,152),
-   front:()=>{const p=[k[0]+72*Math.cos(a)-Math.sin(a)*-20*1,k[1]+72*Math.sin(a)-Math.cos(a)*20];return bar(`M299 306L${k[0]+60*Math.cos(a)-Math.sin(a)*22} ${k[1]+60*Math.sin(a)+Math.cos(a)*22}`,10)+pul(299,306,13)+`<circle cx="${p[0]}" cy="${p[1]}" r="15" fill="#141414"/><circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#d4231a"/>`}}}},
- {id:'row',n:'سحب أرضي للظهر',en:'Seated row',c:'#ff9838',mus:['نص الظهر','الباي'],hot:'back',reps:12,
-  cap:['اسحب المسكة على بطنك','ضم لوحين ظهرك لبعض','رجّع إيديك بدون ما تنحني'],bcap:'بيتمرجح بظهره قدّام وورا',
-  steps:['ركبك مثنية ثنية خفيفة ورجليك ثابتين.','ظهرك دغري وصدرك لقدّام.','اسحب على مستوى السرة وكوعك قريب من جسمك.'],
-  err:['بيتمرجح بظهره مع كل عدة','المرجحة بتخلي أسفل ظهرك يحمل الوزن. جسمك لازم يضل ثابت، وبس إيديك وكوعك بيتحركوا.'],at:'back',
-  p:(t,w)=>({hip:[196,306],ta:w?L(30,-30,t):L(3,-4,t),hand:w?[L(372,226,t),L(246,236,t)]:[L(312,236,t),L(222,238,t)],foot:[364,336],shoe:-78,
-   back:bar('M130 392H540M170 392V344M330 392V344')+stack(450,t,90)+pad(150,342,316,342)+bar('M392 366L380 290',14)+pul(420,262,13)+wire(420,262,484,100),
-   front:h=>wire(h[0]+14,h[1],420,256)+bar(`M${h[0]+2} ${h[1]-14}L${h[0]+16} ${h[1]}L${h[0]+2} ${h[1]+14}`,8,'#d4231a')})},
- {id:'shoulder',n:'ضغط الأكتاف',en:'Shoulder press',c:'#5cc8e0',mus:['الكتف','التراي'],hot:'arm',reps:10,
-  cap:['ادفع لفوق وطلّع نفسك','خلي كوعك مرن فوق','نزّل لمستوى دانك'],bcap:'ظهره مقوّس وبعيد عن المسند',
-  steps:['عدّل الكرسي لحد ما تصير المسكة بمستوى كتافك.','ظهرك كله لازق بالمسند وبطنك مشدود.','ادفع لفوق بخط مستقيم، وما ترفع كتافك على دانك.'],
-  err:['بيقوّس ظهره عشان يطلّع الوزن','التقويسة بتضغط فقرات أسفل الظهر. شد بطنك، وإذا ضل ظهرك يقوّس فالوزن ثقيل عليك.'],at:'back',
-  p:(t,w)=>({hip:[w?L(228,250,t):228,284],ta:w?L(-6,-30,t):-6,hand:w?[L(266,236,t),L(150,76,t)]:[L(262,240,t),L(148,54,t)],foot:[322,378],
-   back:bar('M150 392H540M226 392V324M166 392V120')+stack(440,t,70)+pad(200,320,268,320)+pad(186,290,174,158),
-   front:h=>bar(`M166 122L${h[0]-6} ${h[1]-8}`,11)+pul(166,122,13)+bar(`M${h[0]-16} ${h[1]}h34`,13,'#d4231a')})}
-];
-function ik(a,b,l1,l2,s){const dx=b[0]-a[0],dy=b[1]-a[1],d0=Math.hypot(dx,dy)||1,d=Math.min(Math.max(d0,Math.abs(l1-l2)+1),l1+l2-.5),an=Math.atan2(dy,dx)+s*Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d));return[[a[0]+l1*Math.cos(an),a[1]+l1*Math.sin(an)],[a[0]+dx/d0*d,a[1]+dy/d0*d]]}
-const ln=(a,b,w,c)=>`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`,mid=(a,b,t)=>[L(a[0],b[0],t),L(a[1],b[1],t)],off=(p,x,y)=>[p[0]+x,p[1]+y];
-function fig(m,t,w,pulse=0){
- const q=m.p(t,w),hip=q.hip,r=q.ta*D,up=[Math.sin(r),-Math.cos(r)],sh=[hip[0]+up[0]*116,hip[1]+up[1]*116];
- const[kn,ft]=ik(hip,q.foot,92,90,-1),[el,hd]=ik(sh,q.hand,62,60,1),SK='#c98d63',S2='#a86f49',TX='#ff5a1f';
- const shoe=(p,c)=>`<g transform="translate(${p[0]} ${p[1]}) rotate(${q.shoe||0})"><path d="M-13-6C-14 8-13 13-9 13H27c5 0 5-8-2-11L8-7z" fill="${c}"/><path d="M-13 10H31v5H-12z" fill="#141414"/></g>`;
- const leg=(o,sk,sr,sc)=>{const H=off(hip,o,-o*.4),K=off(kn,o,-o*.4),F=off(ft,o,-o*.4);return ln(K,F,24,sk)+ln(mid(K,F,.8),F,24,'#fff')+ln(H,K,32,sk)+ln(H,mid(H,K,.72),38,sr)+shoe(F,sc)};
- const arm=(o,sk,sl)=>{const S=off(sh,o,-o*.3),E=off(el,o,-o*.3),H=off(hd,o,-o*.3);return ln(E,H,17,sk)+ln(S,E,22,sk)+ln(S,mid(S,E,.5),28,sl)+`<circle cx="${H[0]}" cy="${H[1]}" r="11" fill="${sk}"/>`};
- const nk=[sh[0]+up[0]*20,sh[1]+up[1]*20],hc=[sh[0]+up[0]*47+3,sh[1]+up[1]*47],ha=q.ta*.55;
- const chest=[sh[0]+Math.cos(r)*8,sh[1]+Math.sin(r)*8];
- let s=`<ellipse cx="300" cy="394" rx="280" ry="12" fill="#00000026"/>`+q.back+leg(9,S2,'#1b2a55','#cfcfcf')+arm(9,S2,'#000');
- s+=ln(sh,hc,20,S2)+ln(hip,mid(hip,sh,.35),46,'#1d1d1d')+ln(mid(hip,sh,.3),chest,54,'#1d1d1d');
- if(m.hot=='back')s+=`<path d="M${mid(hip,sh,.42)[0]-Math.cos(r)*17} ${mid(hip,sh,.42)[1]-Math.sin(r)*17}L${sh[0]-Math.cos(r)*13} ${sh[1]-Math.sin(r)*13+4}" stroke="${TX}" stroke-width="13" stroke-linecap="round" opacity="${.35+.65*t}"/>`;
- s+=`<g transform="translate(${hc[0]} ${hc[1]}) rotate(${ha})"><circle r="25" fill="${SK}"/><path d="M24-3l7 7-7 4z" fill="${SK}"/><path d="M-8 25C8 27 24 20 24 6 12 10 8 2 4 0L-6 4z" fill="#2a1a12"/><path d="M-22 13C-32-10-20-30 2-30c14 0 24 8 25 17C16-12 4-14-2-8c-2 6-2 10-6 14z" fill="#2a1a12"/><circle cx="-3" cy="4" r="5" fill="${S2}"/><circle cx="16" cy="-3" r="2.500" fill="#141414"/></g>`;
- s+=leg(0,SK,'#2743a0','#fff');
- if(m.hot=='thigh')s+=ln(mid(hip,kn,.3),mid(hip,kn,.8),11,TX).replace('/>',` opacity="${.35+.65*t}"/>`);
- s+=q.front(hd)+arm(0,SK,'#333');
- if(m.hot=='arm')s+=ln(mid(sh,el,.12),mid(sh,el,.8),10,TX).replace('/>',` opacity="${.35+.65*t}"/>`);
- if(w){const p=m.at=='knee'?kn:m.at=='hip'?[hip[0]-8,hip[1]+24]:m.at=='shoulder'?sh:mid(hip,sh,.35);s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${26+pulse*12}" fill="none" stroke="#fff" stroke-width="9"/><circle cx="${p[0]}" cy="${p[1]}" r="${26+pulse*12}" fill="none" stroke="#d4231a" stroke-width="5"/>`}
- return s}
-const VB='viewBox="60 -18 500 424"',still=m=>`<svg ${VB} style="--c:${m.c}" role="img" aria-label="${m.n}"><path d="M60 392h500v40H60z" fill="#0002"/>${fig(m,.75,0)}</svg>`;
-/* إيقاع العدة: رفع، ثبات، نزول، راحة */
-const es=x=>x<.5?2*x*x:1-2*(1-x)*(1-x);
-function beat(ms,m,w){const f=w&&m.fast,T=f?[450,150,500,250]:[1300,600,2100,400],all=T[0]+T[1]+T[2]+T[3];let x=ms%all;const pr=x/all;
- if(x<T[0])return[es(x/T[0]),0,pr];x-=T[0];if(x<T[1])return[1,1,pr];x-=T[1];if(x<T[2])return[1-es(x/T[2]),2,pr];return[0,2,pr]}
-let loop=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function play(f){cancelAnimationFrame(loop);let last=0;const go=n=>{if(last)f(Math.min(60,n-last));last=n;loop=requestAnimationFrame(go)};loop=requestAnimationFrame(go)}
-
-const q=new URLSearchParams(location.search),m=M.find(x=>x.id==q.get('m')),yt=/^[\w-]{11}$/.test(q.get('v')||'')?q.get('v'):'';
-const store={get(k,d){try{return JSON.parse(localStorage.getItem('gym.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('gym.'+k,JSON.stringify(v))}catch{}}};
-const base=location.origin+location.pathname;
-
-if(m){ // ===== صفحة الماكينة =====
- document.title=m.n+' | مدرب الماكينة';document.documentElement.style.setProperty('--c',m.c);$('#ft').hidden=false;
- $('#app').innerHTML=`<div class="mach"><section class="stage" id="stage"><div class="hd"><div><h1>${m.n}</h1><span class="en">${m.en}</span></div><span class="badge" id="badge">صح</span></div>
-  <svg class="fig" id="fig" ${VB} role="img" aria-label="المدرب بيفرجيك حركة ${m.n}"></svg>${yt?`<div class="vid" id="vid" hidden></div>`:''}
-  <div class="ctl" id="ctl"><button id="pp" aria-label="شغّل أو وقّف"></button><div><div class="cap" id="cap"></div><div class="track"><i id="tr"></i></div></div><button class="sp" id="sp">بطيء</button></div></section>
-  <section class="info"><div class="seg" id="seg">${yt?'<button data-v>فيديو المدرب</button>':''}<button data-w="0">الحركة الصح</button><button data-w="1">الغلط الشائع</button></div>
-  <div class="err"><h2>أكثر غلط بيعملوه الناس</h2><b>${m.err[0]}</b>${m.err[1]}</div>
-  <div><h2>كيف تلعبها صح</h2><ol class="steps">${m.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
-  <div><h2>شو بتشغّل</h2><div class="mus">${m.mus.map(s=>`<span>${s}</span>`).join('')}</div></div>
-  <div><h2>3 جولات، كل جولة ${m.reps} عدة</h2><div class="sets" id="sets"><button>1</button><button>2</button><button>3</button><span class="rest" id="rest"></span></div><p class="hint" id="rh">اكبس على الجولة لما تخلصها، وبنعدّلك دقيقة راحة. أول مرة؟ ابدأ بأخف وزن.</p></div>
-  </section></div>`;
- let w=0,run=!calm,ms=0,slow=0;const I={p:'<svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>',s:'<svg width="20" height="20" viewBox="0 0 20 20"><path d="M5 2l13 8-13 8z"/></svg>'};
- const floor=`<path d="M-400 392h1500v300H-400z" fill="#0002"/>`;
- const draw=()=>{const[t,c,pr]=beat(ms,m,w);$('#fig').innerHTML=floor+fig(m,t,w,.5+.5*Math.sin(ms/160));$('#tr').style.width=pr*100+'%';const s=w?m.bcap:m.cap[c];if($('#cap').textContent!=s)$('#cap').textContent=s};
- const mode=(x,v)=>{w=x;ms=0;$('#stage').classList.toggle('bad',!!w);$('#badge').textContent=w?'غلط':'صح';document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',v?'v' in b.dataset:b.dataset.w==w));
-  if(yt){$('#vid').hidden=!v;$('#fig').style.display=v?'none':'';$('#ctl').style.display=v?'none':'';$('#badge').hidden=!!v;$('#vid').innerHTML=v?`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0&playsinline=1" title="فيديو المدرب" allow="accelerometer;autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>`:''}draw()};
- const btn=()=>$('#pp').innerHTML=run?I.p:I.s;
- $('#seg').onclick=e=>{const b=e.target.closest('button');if(b)mode(+b.dataset.w||0,'v' in b.dataset)};
- $('#pp').onclick=()=>{run=!run;btn()};$('#sp').onclick=()=>{slow=!slow;$('#sp').textContent=slow?'عادي':'بطيء'};
- let tm;$('#sets').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');clearInterval(tm);const n=document.querySelectorAll('#sets .on').length;if(!b.classList.contains('on')){$('#rest').textContent='';return}if(n==3){$('#rest').textContent='';$('#rh').textContent='خلصت الماكينة، يعطيك العافية!';return}
-  const end=Date.now()+60000,tk=()=>{const s=Math.ceil((end-Date.now())/1000);if(s<=0){clearInterval(tm);$('#rest').textContent='';$('#rh').textContent='خلصت الراحة، يلا الجولة الجاي';navigator.vibrate?.(300)}else $('#rest').textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`};$('#rh').textContent='ارتاح دقيقة';tm=setInterval(tk,250);tk()};
- btn();mode(0,!!yt);play(d=>{if(run){ms+=d*(slow?.45:1);draw()}});
-}else if(q.has('codes')){ // ===== صفحة الأكواد =====
- const v=store.get('yt',{});$('#toCodes').textContent='الماكينات';$('#toCodes').href='./';document.title='أكواد الماكينات';
- $('#app').innerHTML=`<main class="wrap codes"><h1>اطبع والزق على كل ماكينة</h1><p class="in">كل كود بيفتح ماكينته مباشرة. إذا مدربك مصوّر فيديو، حط رابط اليوتيوب تحت الكود قبل ما تطبع، وبيطلع أول شي للمشترك.</p><button class="btn k" onclick="print()">اطبع الأكواد</button><div class="sheet">${M.map(x=>`<div class="tag" style="--c:${x.c}"><div class="plate"><div><b>${x.n}</b><div class="q" id="q-${x.id}"></div><small>امسح وشوف كيف</small></div></div><label>فيديو المدرب (اختياري)<input data-id="${x.id}" placeholder="https://youtu.be/…" value="${esc(v[x.id]?'https://youtu.be/'+v[x.id]:'')}"></label><a class="btn k" id="a-${x.id}">جرّبها</a></div>`).join('')}</div></main>`;
- const upd=x=>{const u=base+'?m='+x.id+(v[x.id]?'&v='+v[x.id]:''),c=qrcode(0,'M');c.addData(u);c.make();$('#q-'+x.id).innerHTML=c.createSvgTag({cellSize:4,margin:4,scalable:true});$('#a-'+x.id).href=u};
- M.forEach(upd);
- $('.sheet').oninput=e=>{const id=e.target.dataset.id;if(!id)return;const s=e.target.value.trim(),r=s.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);e.target.style.borderColor=s&&!r?'#d4231a':'';if(r)v[id]=r[1];else delete v[id];store.set('yt',v);upd(M.find(x=>x.id==id))};
-}else{ // ===== الرئيسية =====
- $('#app').innerHTML=`<section class="hero"><div class="wrap"><div class="copy"><h1><span>بتستحي تسأل؟</span><span>امسح الكود</span></h1><p>على كل ماكينة كود. امسحه بموبايلك، والمدرب بيفرجيك كيف تلعب عليها صح، وشو الغلط اللي كل الناس بتعمله.</p><a class="btn k" href="#list">اختار ماكينتك</a></div><svg id="hf" ${VB} role="img" aria-label="مدرب بيلعب على ماكينة سحب علوي"></svg></div></section>
- <main class="wrap list" id="list"><h2>شو واقف قدّامك؟</h2><div class="grid">${M.map(x=>`<a class="card" href="?m=${x.id}" style="--c:${x.c}">${still(x)}<div><h3>${x.n}</h3><span>${x.mus.join('، ')}</span></div></a>`).join('')}</div></main>`;
- let ms=900;const d=()=>$('#hf').innerHTML='<path d="M-600 392h2000v60H-600z" fill="#0002"/>'+fig(M[0],beat(ms,M[0],0)[0],0);d();$('#hf').style.overflow='visible';if(!calm)play(x=>{ms+=x;d()});
-}
-}
-</script>
-</body>
-</html>
+(async()=>{
+const S=await openPublic({app:APP,seed:norm(SEED),norm}),R=$('#root');let mus='',cur,tick,done=0,left=0;
+const q=()=>new URLSearchParams(location.search),url=m=>{const p=q();m?p.set('m',m):p.delete('m');return'?'+p};
+function draw(){const b=S.pub.brand;applyBrand(b,S);if(S.missing){R.innerHTML=`<div class="empty" style="min-height:90vh;align-content:center">${ic('refresh')}<b>الصفحة ما فتحت</b><p>تأكد من النت وجرّب مرة ثانية.</p><button class="btn" onclick="location.reload()">جرّب مرة ثانية</button></div>`;return}
+ const m=S.pub.machines.find(x=>x.id==q().get('m')),hd=`<header class="wrap hd"><a href="${url()}" data-l="">${logo(b,S)}<b class="nm">${esc(b.name)}</b></a>${m?`<a class="bk" href="${url()}" data-l="">${ic('list',18)}كل الماكينات</a>`:''}</header>`;
+ if(m)return machine(m,hd);cur=null;document.title=b.name;const all=[...new Set(S.pub.machines.flatMap(x=>x.mus))],L=S.pub.machines.filter(x=>!mus||x.mus.includes(mus));
+ R.innerHTML=hd+`<main class="wrap"><div class="ho"><h1>اختار ماكينتك</h1><p>${esc(b.tag)}</p></div><div class="fl"><button class="chip" data-u="" aria-pressed="${!mus}">الكل</button>${all.map(x=>`<button class="chip" data-u="${esc(x)}" aria-pressed="${mus==x}">${esc(x)}</button>`).join('')}</div>
+ <div class="gr">${L.map(x=>`<a href="${url(x.id)}" data-l="${x.id}" style="background-image:url('${esc(S.src(x.img))}')"><span class="no">${esc(x.no)}</span><div><h3>${esc(x.n)}</h3><small>${x.mus.map(esc).join('، ')}</small></div></a>`).join('')}</div></main>`}
+function machine(m,hd){if(cur!=m.id){done=0;left=0;clearInterval(tick)}cur=m.id;document.title=`${m.n} | ${S.pub.brand.name}`;const more=S.pub.machines.filter(x=>x.id!=m.id&&x.mus.some(u=>m.mus.includes(u))).slice(0,4);
+ R.innerHTML=hd+`<main class="wrap mc"><div class="vd ${m.yt?'y':''}" style="background-image:url('${esc(S.src(m.img))}')"><span class="no" style="top:16px;inset-inline-start:18px;font-size:19px;min-width:42px;height:42px;border-radius:13px">${esc(m.no)}</span>${m.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${m.yt}?autoplay=1&mute=1&loop=1&playlist=${m.yt}&playsinline=1&rel=0" title="فيديو ${esc(m.n)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`:m.vid?`<video src="${esc(S.src(m.vid))}" poster="${esc(S.src(m.img))}" autoplay muted loop playsinline aria-label="فيديو ${esc(m.n)}"></video><div class="ct"><button data-sl aria-pressed="false">بالبطيء</button><button data-pp aria-label="وقّف الفيديو">${ic('pause')}</button></div>`:''}</div>
+ <div><div class="tt"><div class="en" dir="ltr" style="text-align:right">${esc(m.en)}</div><h1>${esc(m.n)}</h1><div class="ms">${m.mus.map(u=>`<span>${esc(u)}</span>`).join('')}</div></div>
+ ${m.bad?`<section class="bad-c"><div class="k">${ic('warn',19)}أكثر غلط بيصير</div><h2>${esc(m.bad)}</h2>${m.why?`<p>${esc(m.why)}</p>`:''}${m.fix?`<div class="fx">${ic('check',22)}<span>${esc(m.fix)}</span></div>`:''}</section>`:''}
+ ${m.steps.length?`<section class="sc"><h2>كيف تلعبها صح</h2><ol class="sp">${m.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></section>`:''}
+ <section class="sc"><h2>تمرينك</h2><div class="tr"><div class="s3"><div><b>${m.sets}</b><span>جولات</span></div><div><b dir="ltr">${esc(m.reps)}</b><span>عدّة</span></div><div><b>${m.rest}</b><span>ثانية راحة</span></div></div><div class="dots">${Array.from({length:m.sets},(_,i)=>`<i class="${i<done?'on':''}"></i>`).join('')}</div><button class="btn big" id="st"></button></div></section>
+ ${more.length?`<section class="sc"><h2>كمان لنفس العضلة</h2><div class="gr" style="grid-template-columns:repeat(2,1fr);padding:0">${more.map(x=>`<a href="${url(x.id)}" data-l="${x.id}" style="background-image:url('${esc(S.src(x.img))}');aspect-ratio:1"><span class="no">${esc(x.no)}</span><div><h3>${esc(x.n)}</h3></div></a>`).join('')}</div></section>`:''}</div></main>`;
+ const st=$('#st'),lb=()=>{st.classList.toggle('rs',left>0);st.innerHTML=left>0?`${ic('timer')}ارتاح ${left} ث، اكبس لتكمّل`:done>=m.sets?'خلّصت التمرين، ابدأ من جديد':`خلّصت الجولة ${done+1}`;$$('.dots i').forEach((e,i)=>e.classList.toggle('on',i<done))};lb();
+ st.onclick=()=>{clearInterval(tick);if(left>0){left=0;return lb()}if(done>=m.sets){done=0;return lb()}done++;if(done<m.sets&&m.rest){left=m.rest;const end=Date.now()+left*1000;tick=setInterval(()=>{left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){clearInterval(tick);navigator.vibrate?.([200,90,200])}lb()},250)}lb()};
+ const v=$('video');if(v){v.play().catch(()=>{});$('[data-pp]').onclick=e=>{v.paused?v.play():v.pause();e.currentTarget.innerHTML=ic(v.paused?'play':'pause');e.currentTarget.ariaLabel=v.paused?'شغّل الفيديو':'وقّف الفيديو'};$('[data-sl]').onclick=e=>{v.playbackRate=v.playbackRate<1?1:.5;e.currentTarget.setAttribute('aria-pressed',v.playbackRate<1)}}}
+R.addEventListener('click',e=>{const a=e.target.closest('[data-l]'),u=e.target.closest('[data-u]');if(a){e.preventDefault();history.pushState(null,'',url(a.dataset.l));draw();scrollTo(0,0)}else if(u){mus=u.dataset.u;draw()}});
+onpopstate=draw;let sig='';S.on(k=>{if(k=='pub'||k=='img'){const y=scrollY,n=JSON.stringify(S.pub)+S.imgs.size;if(n!=sig){sig=n;draw();scrollTo(0,y)}}});draw();
+})()
+</script></body></html>
